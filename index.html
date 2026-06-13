@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nossa História de Amor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+    
+    <style>
+        /* BASE & RESPONSIVIDADE */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Lato', sans-serif; background: #2a1020; color: #ffffff; overflow-x: hidden; }
+
+        /* Estilos de Layout Responsivo */
+        .container { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 4rem 1rem; }
+
+        /* Ajustes Mobile específicos */
+        @media (max-width: 600px) {
+            .cards-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 0.5rem !important; }
+            .sec-title { font-size: 2rem !important; }
+            .letter-card { padding: 1.5rem !important; }
+            .house-wrap { width: 150px !important; height: 130px !important; }
+        }
+<style>
+/* =========================================
+RESET & BASE
+========================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+--rose: #e8a0b4;
+--rose-deep: #c9446a;
+--red: #b5294e;
+--gold: #d4a853;
+--gold-light:#f0d080;
+--cream: #fff5f7;
+--white: #ffffff;
+--dark: #2a1020;
+--mid: #5a2040;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: 'Lato', sans-serif;
+background: var(--dark);
+color: var(--white);
+overflow-x: hidden;
+}
+
+/* =========================================
+LOADING SCREEN
+========================================= */
+#loading {
+position: fixed; inset: 0; z-index: 9999;
+background: var(--dark);
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loading.hidden { opacity: 0; visibility: hidden; }
+
+.load-heart {
+font-size: 4rem;
+animation: loadPulse 1s ease-in-out infinite;
+}
+.load-text {
+margin-top: 1.5rem;
+font-family: 'Dancing Script', cursive;
+font-size: 1.6rem;
+color: var(--rose);
+letter-spacing: 0.05em;
+}
+.load-bar-wrap {
+margin-top: 2rem;
+width: 220px; height: 3px;
+background: rgba(255,255,255,0.1);
+border-radius: 99px; overflow: hidden;
+}
+.load-bar {
+height: 100%;
+background: linear-gradient(90deg, var(--rose-deep), var(--gold));
+width: 0%;
+border-radius: 99px;
+animation: loadBar 2.2s ease forwards;
+}
+
+@keyframes loadPulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+@keyframes loadBar { to { width: 100%; } }
+
+/* =========================================
+CANVAS — FLOATING HEARTS
+========================================= */
+#hearts-canvas {
+position: fixed; inset: 0; z-index: 0;
+pointer-events: none;
+}
+
+/* =========================================
+MUSIC BUTTON
+========================================= */
+#music-btn {
+position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 500;
+width: 52px; height: 52px;
+border-radius: 50%;
+border: 2px solid var(--gold);
+background: rgba(42,16,32,0.85);
+backdrop-filter: blur(8px);
+display: flex; align-items: center; justify-content: center;
+cursor: pointer; font-size: 1.4rem;
+transition: transform 0.3s, box-shadow 0.3s;
+box-shadow: 0 0 16px rgba(212,168,83,0.3);
+}
+#music-btn:hover { transform: scale(1.1); box-shadow: 0 0 28px rgba(212,168,83,0.6); }
+
+/* =========================================
+SECTION WRAPPER
+========================================= */
+section {
+position: relative; z-index: 1;
+padding: 6rem 1.5rem;
+}
+
+.container {
+max-width: 860px;
+margin: 0 auto;
+}
+
+/* fade-in on scroll */
+.reveal {
+opacity: 0;
+transform: translateY(40px);
+transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* gold divider */
+.divider {
+width: 80px; height: 2px;
+background: linear-gradient(90deg, transparent, var(--gold), transparent);
+margin: 1.5rem auto;
+}
+
+/* eyebrow label */
+.eyebrow {
+font-family: 'Lato', sans-serif;
+font-size: 0.72rem;
+font-weight: 700;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(--gold);
+}
+
+/* section heading */
+.sec-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(2rem, 5vw, 3.2rem);
+color: var(--white);
+line-height: 1.2;
+margin-top: 0.5rem;
+}
+.sec-title em { color: var(--rose); font-style: italic; }
+
+/* =========================================
+SECTION 1 — HERO
+========================================= */
+#hero {
+min-height: 100svh;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+text-align: center;
+padding: 3rem 1.5rem;
+background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(180,40,80,0.18) 0%, transparent 70%);
+}
+
+.hero-tagline {
+font-family: 'Lato', sans-serif;
+font-size: clamp(0.85rem, 2vw, 1.05rem);
+letter-spacing: 0.22em;
+text-transform: uppercase;
+color: var(--gold);
+margin-bottom: 1.8rem;
+}
+
+.hero-title {
+font-family: 'Playfair Display', serif;
+font-size: clamp(2rem, 6vw, 4rem);
+line-height: 1.15;
+font-style: italic;
+color: var(--white);
+max-width: 700px;
+}
+.hero-title span { color: var(--rose); }
+
+.hero-name {
+margin-top: 1.2rem;
+font-family: 'Dancing Script', cursive;
+font-size: clamp(2rem, 5vw, 3.2rem);
+color: var(--gold-light);
+}
+
+/* counter */
+.hero-counter {
+margin-top: 2.2rem;
+display: inline-flex; align-items: center; gap: 0.7rem;
+border: 1px solid rgba(212,168,83,0.35);
+border-radius: 99px;
+padding: 0.6rem 1.6rem;
+font-size: 0.9rem;
+color: var(--rose);
+letter-spacing: 0.08em;
+background: rgba(255,255,255,0.04);
+backdrop-filter: blur(6px);
+}
+
+/* typewriter */
+.hero-typing {
+margin-top: 2.6rem;
+max-width: 600px;
+font-family: 'Playfair Display', serif;
+font-size: clamp(1rem, 2.5vw, 1.3rem);
+font-style: italic;
+color: rgba(255,255,255,0.75);
+line-height: 1.65;
+min-height: 4rem;
+}
+#cursor { border-right: 2px solid var(--rose); animation: blink 0.8s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* CTA button */
+.cta-btn {
+margin-top: 3rem;
+display: inline-block;
+padding: 1rem 2.6rem;
+border-radius: 99px;
+border: 1.5px solid var(--gold);
+background: linear-gradient(135deg, rgba(180,40,80,0.25), rgba(212,168,83,0.15));
+color: var(--white);
+font-family: 'Lato', sans-serif;
+font-size: 0.9rem;
+font-weight: 700;
+letter-spacing: 0.18em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.4s, box-shadow 0.4s, transform 0.3s;
+text-decoration: none;
+}
+.cta-btn:hover {
+background: linear-gradient(135deg, rgba(180,40,80,0.55), rgba(212,168,83,0.3));
+box-shadow: 0 0 32px rgba(212,168,83,0.4);
+transform: translateY(-2px);
+}
+
+/* =========================================
+SECTION 2 — NOSSA HISTÓRIA (carta)
+========================================= */
+#historia {
+background: linear-gradient(180deg, var(--dark) 0%, #1e0a18 50%, var(--dark) 100%);
+}
+
+.letter-card {
+background: rgba(255,245,247,0.04);
+border: 1px solid rgba(212,168,83,0.2);
+border-radius: 16px;
+padding: clamp(2rem, 5vw, 3.5rem);
+backdrop-filter: blur(8px);
+box-shadow: 0 8px 60px rgba(0,0,0,0.4);
+}
+
+.letter-card p {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1rem, 2vw, 1.15rem);
+line-height: 1.85;
+color: rgba(255,255,255,0.88);
+margin-bottom: 1.4rem;
+}
+
+.letter-card p:last-child { margin-bottom: 0; }
+
+.letter-quote {
+border-left: 3px solid var(--gold);
+padding-left: 1.2rem;
+color: var(--rose) !important;
+font-style: italic;
+}
+
+/* =========================================
+SECTION 3 — LINHA DO TEMPO
+========================================= */
+#superamos {
+background: radial-gradient(ellipse 80% 50% at 50% 50%, rgba(180,40,80,0.1) 0%, transparent 70%);
+}
+
+.timeline {
+position: relative;
+margin-top: 3.5rem;
+}
+.timeline::before {
+content: '';
+position: absolute; left: 50%; top: 0; bottom: 0;
+width: 2px;
+background: linear-gradient(180deg, transparent, var(--gold), transparent);
+transform: translateX(-50%);
+}
+
+.tl-item {
+display: flex;
+gap: 2rem;
+align-items: flex-start;
+margin-bottom: 3.5rem;
+}
+.tl-item:nth-child(even) { flex-direction: row-reverse; }
+
+.tl-content {
+flex: 1;
+background: rgba(255,255,255,0.04);
+border: 1px solid rgba(212,168,83,0.18);
+border-radius: 14px;
+padding: 1.5rem 1.8rem;
+}
+.tl-item:nth-child(odd) .tl-content { border-left: 3px solid var(--rose-deep); }
+.tl-item:nth-child(even) .tl-content { border-right: 3px solid var(--rose-deep); }
+
+.tl-icon {
+flex: 0 0 52px; height: 52px;
+border-radius: 50%;
+background: var(--dark);
+border: 2px solid var(--gold);
+display: flex; align-items: center; justify-content: center;
+font-size: 1.5rem;
+align-self: center;
+flex-shrink: 0;
+}
+
+.tl-title {
+font-family: 'Playfair Display', serif;
+font-size: 1.15rem;
+color: var(--gold-light);
+margin-bottom: 0.5rem;
+}
+.tl-text {
+font-size: 0.95rem;
+line-height: 1.7;
+color: rgba(255,255,255,0.78);
+}
+
+/* mobile timeline */
+@media (max-width: 640px) {
+.timeline::before { left: 26px; }
+.tl-item, .tl-item:nth-child(even) { flex-direction: row; }
+.tl-item:nth-child(even) .tl-content { border-right: none; border-left: 3px solid var(--rose-deep); }
+.tl-icon { flex: 0 0 44px; height: 44px; font-size: 1.2rem; }
+}
+
+/* =========================================
+SECTION 4 — 30 MOTIVOS
+========================================= */
+#motivos {
+background: linear-gradient(180deg, var(--dark) 0%, #1a0814 100%);
+}
+
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+gap: 1rem;
+margin-top: 3rem;
+}
+
+.reason-card {
+aspect-ratio: 1;
+border-radius: 14px;
+border: 1px solid rgba(212,168,83,0.2);
+background: rgba(255,255,255,0.04);
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+text-align: center;
+padding: 1rem;
+cursor: pointer;
+transition: transform 0.45s cubic-bezier(.34,1.56,.64,1), box-shadow 0.4s, background 0.4s;
+position: relative;
+overflow: hidden;
+user-select: none;
+}
+.reason-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 12px 40px rgba(180,40,80,0.25); }
+.reason-card.flipped { background: linear-gradient(135deg, rgba(180,40,80,0.3), rgba(212,168,83,0.12)); box-shadow: 0 8px 32px rgba(180,40,80,0.35); }
+
+.card-front, .card-back {
+position: absolute; inset: 0;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+padding: 0.8rem;
+transition: opacity 0.4s, transform 0.4s;
+}
+.card-front { z-index: 2; }
+.card-back { z-index: 1; opacity: 0; transform: scale(0.85); }
+.reason-card.flipped .card-front { opacity: 0; transform: scale(0.85); }
+.reason-card.flipped .card-back { opacity: 1; transform: scale(1); z-index: 2; }
+
+.card-num {
+font-family: 'Playfair Display', serif;
+font-size: 2rem;
+color: var(--gold);
+font-weight: 700;
+}
+.card-hint {
+font-size: 0.7rem;
+letter-spacing: 0.12em;
+color: rgba(255,255,255,0.4);
+margin-top: 0.3rem;
+text-transform: uppercase;
+}
+.card-back p {
+font-family: 'Playfair Display', serif;
+font-size: 0.9rem;
+font-style: italic;
+line-height: 1.5;
+color: var(--white);
+}
+.card-heart { font-size: 1.2rem; margin-bottom: 0.4rem; }
+
+/* =========================================
+SECTION 5 — NOSSO FUTURO
+========================================= */
+#futuro {
+background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(212,168,83,0.08) 0%, transparent 70%);
+text-align: center;
+}
+
+.future-text {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1rem, 2vw, 1.18rem);
+line-height: 1.85;
+color: rgba(255,255,255,0.85);
+margin: 2rem auto 0;
+max-width: 680px;
+}
+
+/* SVG house animation */
+.house-wrap {
+margin: 3rem auto 0;
+width: 220px; height: 200px;
+position: relative;
+}
+.house-wrap svg { width: 100%; height: 100%; }
+.house-path { stroke-dasharray: 1000; stroke-dashoffset: 1000; transition: stroke-dashoffset 2s ease 0.3s; }
+.house-path.drawn { stroke-dashoffset: 0; }
+
+.dream-bubbles {
+display: flex; flex-wrap: wrap; justify-content: center;
+gap: 0.75rem; margin-top: 2.5rem;
+}
+.dream-bubble {
+padding: 0.6rem 1.2rem;
+border-radius: 99px;
+border: 1px solid rgba(212,168,83,0.3);
+background: rgba(255,255,255,0.04);
+font-size: 0.88rem;
+color: var(--rose);
+letter-spacing: 0.06em;
+}
+
+/* =========================================
+SECTION 6 — CONTAGEM
+========================================= */
+#contagem {
+background: linear-gradient(135deg, #1a0814 0%, #0f0610 100%);
+text-align: center;
+}
+
+.count-msg {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1.1rem, 3vw, 1.6rem);
+font-style: italic;
+color: rgba(255,255,255,0.82);
+max-width: 520px;
+margin: 1.5rem auto 0;
+}
+
+.days-display {
+margin: 3rem auto;
+display: inline-flex; align-items: baseline; gap: 0.5rem;
+}
+.days-num {
+font-family: 'Playfair Display', serif;
+font-size: clamp(4rem, 12vw, 8rem);
+font-weight: 700;
+color: var(--white);
+line-height: 1;
+background: linear-gradient(135deg, var(--white) 0%, var(--gold-light) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+.days-label {
+font-family: 'Lato', sans-serif;
+font-size: clamp(1rem, 3vw, 1.5rem);
+font-weight: 300;
+color: var(--rose);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+}
+
+.count-sub {
+font-family: 'Dancing Script', cursive;
+font-size: 1.5rem;
+color: var(--gold);
+}
+
+/* =========================================
+SECTION 7 — CARTA FINAL
+========================================= */
+#carta {
+background: radial-gradient(ellipse 70% 40% at 50% 0%, rgba(180,40,80,0.15) 0%, transparent 60%);
+}
+
+.final-letter {
+background: rgba(255,245,247,0.04);
+border: 1px solid rgba(212,168,83,0.2);
+border-radius: 16px;
+padding: clamp(2rem, 5vw, 4rem);
+}
+.final-letter p {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1rem, 2vw, 1.15rem);
+line-height: 1.85;
+color: rgba(255,255,255,0.88);
+margin-bottom: 1.4rem;
+}
+.final-letter .signature {
+font-family: 'Dancing Script', cursive;
+font-size: clamp(1.5rem, 4vw, 2.2rem);
+color: var(--gold-light);
+margin-top: 2rem;
+line-height: 1.6;
+}
+
+/* =========================================
+SECTION 8 — SURPRESA FINAL
+========================================= */
+#surpresa {
+min-height: 100svh;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+text-align: center;
+background: radial-gradient(ellipse 90% 70% at 50% 50%, rgba(180,40,80,0.2) 0%, transparent 70%);
+overflow: hidden;
+}
+
+.surpresa-main {
+font-family: 'Playfair Display', serif;
+font-size: clamp(1.7rem, 5vw, 3rem);
+font-style: italic;
+color: var(--white);
+max-width: 600px;
+line-height: 1.35;
+}
+.surpresa-sub {
+margin-top: 1.5rem;
+font-family: 'Dancing Script', cursive;
+font-size: clamp(1.3rem, 4vw, 2rem);
+color: var(--rose);
+}
+
+/* falling hearts canvas */
+#fall-canvas {
+position: absolute; inset: 0;
+pointer-events: none;
+}
+
+/* =========================================
+FLOATING QUOTE strips
+========================================= */
+.float-quote {
+text-align: center;
+padding: 1.5rem 2rem;
+font-family: 'Playfair Display', serif;
+font-style: italic;
+font-size: clamp(0.95rem, 2vw, 1.1rem);
+color: rgba(255,255,255,0.5);
+letter-spacing: 0.04em;
+}
+
+/* =========================================
+BACK TO TOP (surpresa)
+========================================= */
+#back-btn {
+margin-top: 3rem;
+}
+
+/* =========================================
+RESPONSIVE HELPERS
+========================================= */
+@media (max-width: 480px) {
+.cards-grid { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loading">
+<div class="load-heart">💗</div>
+<div class="load-text">Preparando algo especial para você…</div>
+<div class="load-bar-wrap"><div class="load-bar"></div></div>
+</div>
+
+<!-- ========== AMBIENT HEARTS CANVAS ========== -->
+<canvas id="hearts-canvas"></canvas>
+
+<!-- ========== MUSIC ========== -->
+<audio id="bg-music" loop preload="auto">
+<!--
+Troque o src abaixo pelo caminho do seu arquivo de música.
+Ex: <source src="musica.mp3" type="audio/mpeg" />
+-->
+<source src="musica.mp3" type="audio/mpeg" />
+</audio>
+<button id="music-btn" title="Música" aria-label="Play/Pause música">🎵</button>
+
+<!-- =====================================================
+SECTION 1 — HERO
+===================================================== -->
+<section id="hero">
+<div class="hero-tagline">Nossa História de Amor</div>
+
+<h1 class="hero-title">
+"Para a garota que<br/>transformou distância em <span>lar</span>."
+</h1>
+
+<div class="hero-name">Feliz Dia dos Namorados, Bruna ❤️</div>
+
+<div class="hero-counter">
+❤️ <span id="together-counter">Juntas há 2 anos e 1 mês</span>
+</div>
+
+<div class="hero-typing" id="typing-text"><span id="typed"></span><span id="cursor">|</span></div>
+
+<a class="cta-btn" href="#historia">Começar nossa história ↓</a>
+</section>
+
+<!-- =====================================================
+SECTION 2 — NOSSA HISTÓRIA
+===================================================== -->
+<section id="historia">
+<div class="container">
+<div class="reveal">
+<div class="eyebrow">Capítulo I</div>
+<h2 class="sec-title">Nossa <em>História</em></h2>
+<div class="divider"></div>
+</div>
+
+<div class="letter-card reveal">
+<p>Minha Bruna,</p>
+<p>
+Tem certas histórias que começam de um jeito que a gente não esperava — e ainda assim, quando olha para trás, percebe que não poderia ter começado de outra forma. A nossa é assim.
+</p>
+<p class="letter-quote">
+"O amor verdadeiro não pede o cenário perfeito. Ele acontece exatamente onde e quando precisa."
+</p>
+<p>
+Desde o início, soubemos que a distância seria parte da nossa realidade. E mesmo assim escolhemos. Escolhemos uma à outra sem hesitar, porque o que sentíamos era maior do que qualquer quilômetro que nos separava.
+</p>
+<p>
+Os nossos dias viraram chamadas de vídeo ao anoitecer. A saudade virou rotina — e aprendemos, aos poucos, que saudade não é ausência: é a prova de que algo importa demais.
+</p>
+<p>
+Cada mensagem de bom dia foi um abraço em código. Cada "boa noite, te amo" foi a certeza de que, mesmo longe, eu dormia perto de você.
+</p>
+<p>
+Construímos algo raro, Bruna. Construímos cumplicidade sem poder se tocar todos os dias. Construímos confiança sem poder estar ao lado uma da outra o tempo todo. Construímos um amor que sobrevive à saudade — e isso é de uma beleza que poucos entendem.
+</p>
+<p>
+Nesses 2 anos e 1 mês, crescemos. Crescemos juntas, e crescemos uma por causa da outra. Você me fez querer ser mais, me fez acreditar que o que temos é real, é bonito, é digno de ser vivido com tudo que temos.
+</p>
+<p class="letter-quote">
+"A distância é só um detalhe na nossa história. O que nos une é muito maior do que o que nos separa."
+</p>
+</div>
+</div>
+</section>
+
+<div class="float-quote reveal">"Amar à distância é amar com toda a alma, sem poder usar as mãos."</div>
+
+<!-- =====================================================
+SECTION 3 — O QUE SUPERAMOS JUNTAS
+===================================================== -->
+<section id="superamos">
+<div class="container">
+<div class="reveal" style="text-align:center">
+<div class="eyebrow">Capítulo II</div>
+<h2 class="sec-title">O que <em>Superamos</em> Juntas</h2>
+<div class="divider"></div>
+<p style="color:rgba(255,255,255,0.65);font-style:italic;max-width:480px;margin:0 auto;">
+E mesmo assim, todos os dias escolhemos continuar.
+</p>
+</div>
+
+<div class="timeline">
+
+<div class="tl-item reveal">
+<div class="tl-icon">🌊</div>
+<div class="tl-content">
+<div class="tl-title">A Distância</div>
+<p class="tl-text">Quilômetros entre nós. Uma saudade que doía de verdade. Mas aprendemos que amor não conhece mapa — ele simplesmente existe onde você está.</p>
+</div>
+</div>
+
+<div class="tl-item reveal">
+<div class="tl-icon">🌙</div>
+<div class="tl-content">
+<div class="tl-title">As Noites Difíceis</div>
+<p class="tl-text">Tivemos noites em que a saudade pesava demais, em que só queríamos estar abraçadas. E mesmo assim escolhemos ficar, escolhemos continuar, escolhemos uma à outra.</p>
+</div>
+</div>
+
+<div class="tl-item reveal">
+<div class="tl-icon">💬</div>
+<div class="tl-content">
+<div class="tl-title">A Comunicação que Construímos</div>
+<p class="tl-text">Aprendemos a nos ouvir de verdade, a dizer o que sentimos, a não deixar acumular. Construímos uma linguagem só nossa — e isso nos tornou mais fortes.</p>
+</div>
+</div>
+
+<div class="tl-item reveal">
+<div class="tl-icon">🫂</div>
+<div class="tl-content">
+<div class="tl-title">As Inseguranças</div>
+<p class="tl-text">Houve momentos de dúvida, de medo, de "e se não der certo?". Mas toda vez que vacilamos, tínhamos uma à outra para lembrar por que vale a pena.</p>
+</div>
+</div>
+
+<div class="tl-item reveal">
+<div class="tl-icon">⛈️</div>
+<div class="tl-content">
+<div class="tl-title">Os Momentos Difíceis</div>
+<p class="tl-text">A vida trouxe dificuldades para cada uma de nós. E mesmo nas tempestades, ser seu porto seguro e ter você como o meu foi a coisa mais bonita que já vivi.</p>
+</div>
+</div>
+
+<div class="tl-item reveal">
+<div class="tl-icon">✨</div>
+<div class="tl-content">
+<div class="tl-title">E Mesmo Assim, Ficamos</div>
+<p class="tl-text">Cada obstáculo superado foi mais uma camada de amor construída. Porque quem fica nas partes difíceis é quem realmente ama — e você sempre ficou.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="float-quote reveal">"O amor que sobrevive à tempestade é o amor que merece o sol."</div>
+
+<!-- =====================================================
+SECTION 4 — 30 MOTIVOS
+===================================================== -->
+<section id="motivos">
+<div class="container">
+<div class="reveal" style="text-align:center">
+<div class="eyebrow">Capítulo III</div>
+<h2 class="sec-title">30 Motivos pelos Quais <em>Eu Te Amo</em></h2>
+<div class="divider"></div>
+<p style="color:rgba(255,255,255,0.55);font-size:0.88rem;letter-spacing:0.1em">Clique nos cards para revelar ❤️</p>
+</div>
+
+<div class="cards-grid reveal" id="reasons-grid"></div>
+</div>
+</section>
+
+<div class="float-quote reveal">"Amar é encontrar no outro o que você nem sabia que precisava."</div>
+
+<!-- =====================================================
+SECTION 5 — NOSSO FUTURO
+===================================================== -->
+<section id="futuro">
+<div class="container">
+<div class="reveal">
+<div class="eyebrow">Capítulo IV</div>
+<h2 class="sec-title">Os Sonhos que Estamos <em>Construindo</em></h2>
+<div class="divider"></div>
+</div>
+
+<!-- Animated house SVG -->
+<div class="house-wrap reveal" id="house-wrap">
+<svg viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- House body -->
+<path class="house-path" id="house-svg"
+d="M30 100 L100 30 L170 100 L170 165 L30 165 Z
+M75 165 L75 120 L125 120 L125 165
+M85 70 L85 90 L115 90 L115 70 Z"
+stroke="#d4a853" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<!-- Door knob -->
+<circle cx="118" cy="143" r="3" fill="#d4a853" opacity="0"/>
+<!-- Hearts around house -->
+<text x="15" y="55" font-size="16" opacity="0" class="svg-heart">💗</text>
+<text x="170" y="55" font-size="14" opacity="0" class="svg-heart">💗</text>
+<text x="90" y="18" font-size="12" opacity="0" class="svg-heart">💗</text>
+</svg>
+</div>
+
+<p class="future-text reveal">
+Estamos construindo esse sonho com cuidado, com paciência e com muito amor.
+Cada centavo guardado, cada plano desenhado, cada conversa sobre "nossa casa" —
+tudo isso é parte de uma realidade que está cada vez mais perto.
+<br/><br/>
+Eu te vejo fazendo compras para a nossa cozinha. Te vejo escolhendo cor de parede
+no final de semana. Te vejo ao meu lado, de manhã, tomando café no nosso espaço.
+Te vejo envelhecendo comigo — e essa imagem é tudo que eu preciso para continuar.
+</p>
+
+<div class="dream-bubbles reveal">
+<div class="dream-bubble">🏠 Nossa casa</div>
+<div class="dream-bubble">✈️ Nossas viagens</div>
+<div class="dream-bubble">🛋️ Nossa rotina</div>
+<div class="dream-bubble">🌅 Nossos amanheceres</div>
+<div class="dream-bubble">🍳 Nossas refeições</div>
+<div class="dream-bubble">📦 Nossa mudança</div>
+<div class="dream-bubble">🌿 Nosso jardim</div>
+<div class="dream-bubble">🐾 Nossa família</div>
+</div>
+</div>
+</section>
+
+<div class="float-quote reveal">"O futuro mais bonito é aquele que você constrói ao lado de quem ama."</div>
+
+<!-- =====================================================
+SECTION 6 — CONTAGEM
+===================================================== -->
+<section id="contagem">
+<div class="container">
+<div class="reveal" style="text-align:center">
+<div class="eyebrow">Cada dia conta</div>
+<h2 class="sec-title">Dias <em>Juntas</em></h2>
+<div class="divider"></div>
+
+<p class="count-msg">"Cada dia que passa estamos mais perto do nosso sonho."</p>
+
+<div class="days-display">
+<span class="days-num" id="days-num">762</span>
+<span class="days-label">dias</span>
+</div>
+
+<p class="count-sub">e cada um deles valeu a pena. ❤️</p>
+<p style="margin-top:1.5rem;color:rgba(255,255,255,0.5);font-style:italic;font-size:0.95rem;">
+"Não importa quanto tempo passou — cada dia com você parece o primeiro e o mais bonito."
+</p>
+</div>
+</div>
+</section>
+
+<!-- =====================================================
+SECTION 7 — CARTA FINAL
+===================================================== -->
+<section id="carta">
+<div class="container">
+<div class="reveal" style="text-align:center">
+<div class="eyebrow">Capítulo Final</div>
+<h2 class="sec-title">Para <em>Você</em></h2>
+<div class="divider"></div>
+</div>
+
+<div class="final-letter reveal">
+<p>Minha Bruna,</p>
+<p>
+Não sei descrever com exatidão o que você representa para mim — porque algumas coisas são grandes demais para caber em palavras. Mas vou tentar.
+</p>
+<p>
+Você entrou na minha vida e mudou a forma como eu enxergo o amor. Me mostrou que amar de verdade é simples: é querer bem, é estar presente, é escolher a outra pessoa mesmo quando é difícil. E você fez isso, Bruna. Todos os dias.
+</p>
+<p>
+Você me ensinou que a saudade pode ser bonita quando o que se sente é real.
+Que a distância pode ser suportável quando o amor é suficientemente grande.
+Que um bom dia enviado por mensagem pode salvar um dia inteiro.
+</p>
+<p>
+Você foi paciente comigo nas minhas dificuldades. Me apoiou quando eu precisei.
+Me fez rir quando eu achava que não conseguiria. Você foi meu lar em cada conversa,
+em cada ligação, em cada "boa noite, estou aqui".
+</p>
+<p>
+Se existe algo que eu tenho certeza nesta vida, é que escolher você foi uma das melhores decisões que já tomei.
+</p>
+<p>
+Obrigada por cada mensagem.<br/>
+Obrigada por cada ligação.<br/>
+Obrigada por cada momento.<br/>
+Obrigada por esses 2 anos e 1 mês.
+</p>
+<p>Obrigada por ser meu amor.</p>
+<p style="color:var(--gold-light);font-weight:700;">
+Feliz Dia dos Namorados. Eu te amo infinitamente. ❤️
+</p>
+
+<div class="signature">
+Com todo o meu amor,<br/>
+Isa. 🌹
+</div>
+</div>
+</div>
+</section>
+
+<!-- =====================================================
+SECTION 8 — SURPRESA FINAL
+===================================================== -->
+<section id="surpresa">
+<canvas id="fall-canvas"></canvas>
+
+<div class="container" style="position:relative;z-index:2">
+<div class="reveal">
+<p class="surpresa-main">"Bruna, você é o meu presente favorito da vida."</p>
+<p class="surpresa-sub">Obrigada por viver essa história comigo. ❤️</p>
+<div style="margin-top:1rem;font-size:2.5rem;letter-spacing:0.3em;animation:loadPulse 2s infinite">
+💗 💗 💗
+</div>
+<a class="cta-btn" id="back-btn" href="#hero">Voltar ao início ↑</a>
+</div>
+</div>
+</section>
+
+<!-- =====================================================
+SCRIPTS
+===================================================== -->
+<script>
+/* ============================================================
+LOADING
+============================================================ */
+window.addEventListener('load', () => {
+setTimeout(() => {
+document.getElementById('loading').classList.add('hidden');
+}, 2400);
+});
+
+/* ============================================================
+AMBIENT HEARTS CANVAS
+============================================================ */
+(function() {
+const canvas = document.getElementById('hearts-canvas');
+const ctx = canvas.getContext('2d');
+let W, H, hearts = [];
+
+function resize() {
+W = canvas.width = window.innerWidth;
+H = canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+function randomHeart() {
+return {
+x: Math.random() * W,
+y: H + 20,
+size: 8 + Math.random() * 14,
+speed: 0.3 + Math.random() * 0.7,
+opacity: 0.08 + Math.random() * 0.18,
+drift: (Math.random() - 0.5) * 0.4,
+symbol: ['❤','♥','💗'][Math.floor(Math.random()*3)]
+};
+}
+
+// Start with some hearts already on screen
+for (let i = 0; i < 18; i++) {
+const h = randomHeart();
+h.y = Math.random() * H;
+hearts.push(h);
+}
+
+function drawHeart(h) {
+ctx.save();
+ctx.globalAlpha = h.opacity;
+ctx.font = `${h.size}px serif`;
+ctx.fillText('❤', h.x, h.y);
+ctx.restore();
+}
+
+function tick() {
+ctx.clearRect(0, 0, W, H);
+if (Math.random() < 0.035) hearts.push(randomHeart());
+hearts = hearts.filter(h => h.y > -30);
+hearts.forEach(h => {
+h.y -= h.speed;
+h.x += h.drift;
+drawHeart(h);
+});
+requestAnimationFrame(tick);
+}
+tick();
+})();
+
+/* ============================================================
+MUSIC
+============================================================ */
+const audio = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+let playing = false;
+
+musicBtn.addEventListener('click', () => {
+if (playing) {
+audio.pause();
+musicBtn.textContent = '🎵';
+} else {
+audio.play().catch(() => {});
+musicBtn.textContent = '⏸️';
+}
+playing = !playing;
+});
+
+/* ============================================================
+TYPEWRITER
+============================================================ */
+const typed = document.getElementById('typed');
+const phrase = 'Achei que queria viver um amor como os dos filmes. Mas descobri que o amor mais bonito eu vivo todos os dias com você.';
+let i = 0;
+
+function typeWriter() {
+if (i < phrase.length) {
+typed.textContent += phrase[i++];
+setTimeout(typeWriter, 48);
+}
+}
+setTimeout(typeWriter, 2800);
+
+/* ============================================================
+SCROLL REVEAL
+============================================================ */
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+entries.forEach(e => {
+if (e.isIntersecting) {
+e.target.classList.add('visible');
+io.unobserve(e.target);
+}
+});
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+/* ============================================================
+REASONS CARDS — 30 motivos
+============================================================ */
+const reasons = [
+'Seu sorriso que ilumina qualquer ambiente.',
+'Seu carinho genuíno e inigualável.',
+'Sua paciência comigo em todos os momentos.',
+'Seu jeito único de cuidar de mim.',
+'Porque você acredita em nós todos os dias.',
+'Porque você me faz sentir amada de verdade.',
+'Porque você é o meu lugar seguro no mundo.',
+'Sua coragem de amar à distância sem desistir.',
+'Sua voz que acalma qualquer tempestade.',
+'Seu humor que transforma qualquer dia difícil.',
+'Sua inteligência que me faz admirar você.',
+'Sua sensibilidade e como você sente o mundo.',
+'Como você cuida das pessoas que ama.',
+'Porque você me escolhe todos os dias.',
+'Sua honestidade que me dá segurança.',
+'O modo como você me olha — mesmo pela tela.',
+'Porque com você me sinto inteira.',
+'Sua fé no nosso futuro mesmo nos dias difíceis.',
+'As risadas que só existem entre nós duas.',
+'Porque você me faz querer ser uma pessoa melhor.',
+'Sua determinação que me inspira.',
+'O jeito que você fala sobre os seus sonhos.',
+'Porque você é meu primeiro pensamento ao acordar.',
+'Porque você transforma o ordinário em especial.',
+'Sua generosidade de coração.',
+'Como você me apoia sem julgamento.',
+'Porque cada conversa contigo vale um universo.',
+'Porque você ficou. Mesmo quando era difícil.',
+'Porque você é o amor que eu escolheria de novo.',
+'Porque você é simplesmente você — e isso é tudo.'
+];
+
+const grid = document.getElementById('reasons-grid');
+reasons.forEach((r, idx) => {
+const card = document.createElement('div');
+card.className = 'reason-card';
+card.innerHTML = `
+<div class="card-front">
+<div class="card-num">${idx + 1}</div>
+<div class="card-hint">Toque para revelar</div>
+</div>
+<div class="card-back">
+<div class="card-heart">💗</div>
+<p>${r}</p>
+</div>`;
+card.addEventListener('click', () => card.classList.toggle('flipped'));
+grid.appendChild(card);
+});
+
+/* ============================================================
+HOUSE SVG ANIMATION — on scroll
+============================================================ */
+const houseWrap = document.getElementById('house-wrap');
+const housePath = document.getElementById('house-svg');
+const svgHearts = document.querySelectorAll('.svg-heart');
+
+const houseIO = new IntersectionObserver(entries => {
+if (entries[0].isIntersecting) {
+housePath.classList.add('drawn');
+svgHearts.forEach((h, i) => {
+setTimeout(() => { h.style.opacity = '1'; h.style.transition = 'opacity 0.6s'; }, 1800 + i * 300);
+});
+houseIO.disconnect();
+}
+}, { threshold: 0.4 });
+houseIO.observe(houseWrap);
+
+/* ============================================================
+DAYS COUNTER — animate number on scroll
+============================================================ */
+// Start date: May 11, 2023 (2 anos e 1 mês before June 12, 2025 — adjust as needed)
+const startDate = new Date('2023-05-11');
+const today = new Date();
+const diffDays = Math.floor((today - startDate) / 86400000);
+
+const daysEl = document.getElementById('days-num');
+const countIO = new IntersectionObserver(entries => {
+if (entries[0].isIntersecting) {
+let n = 0;
+const step = Math.ceil(diffDays / 60);
+const timer = setInterval(() => {
+n = Math.min(n + step, diffDays);
+daysEl.textContent = n;
+if (n >= diffDays) clearInterval(timer);
+}, 24);
+countIO.disconnect();
+}
+}, { threshold: 0.5 });
+countIO.observe(daysEl);
+
+/* ============================================================
+FALLING HEARTS (section 8)
+============================================================ */
+(function() {
+const canvas = document.getElementById('fall-canvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+let W, H, petals = [];
+
+function resize() {
+const parent = canvas.parentElement;
+W = canvas.width = parent.offsetWidth;
+H = canvas.height = parent.offsetHeight;
+}
+
+const fallIO = new IntersectionObserver(entries => {
+if (entries[0].isIntersecting) {
+resize();
+window.addEventListener('resize', resize);
+// seed initial
+for (let i = 0; i < 30; i++) {
+petals.push({
+x: Math.random() * W,
+y: Math.random() * H,
+size: 14 + Math.random() * 22,
+speed: 0.5 + Math.random() * 1.2,
+drift: (Math.random() - 0.5) * 0.8,
+opacity: 0.4 + Math.random() * 0.6,
+rot: Math.random() * 360
+});
+}
+tick();
+fallIO.disconnect();
+}
+}, { threshold: 0.2 });
+fallIO.observe(canvas.parentElement);
+
+function tick() {
+ctx.clearRect(0, 0, W, H);
+if (Math.random() < 0.12) {
+petals.push({
+x: Math.random() * W, y: -20,
+size: 14 + Math.random() * 22,
+speed: 0.5 + Math.random() * 1.2,
+drift: (Math.random() - 0.5) * 0.8,
+opacity: 0.5 + Math.random() * 0.5,
+rot: Math.random() * 360
+});
+}
+petals = petals.filter(p => p.y < H + 30);
+petals.forEach(p => {
+p.y += p.speed;
+p.x += p.drift;
+p.rot += 0.5;
+ctx.save();
+ctx.globalAlpha = p.opacity;
+ctx.translate(p.x, p.y);
+ctx.rotate(p.rot * Math.PI / 180);
+ctx.font = `${p.size}px serif`;
+ctx.fillText('❤', -p.size/2, p.size/2);
+ctx.restore();
+});
+requestAnimationFrame(tick);
+}
+})();
+</script>
+</body>
+</html>
